@@ -1189,6 +1189,27 @@ a.fomo:hover .fm { opacity: 0.18; transform: translateY(-50%) rotate(-6deg) scal
     @keyframes reveal { from { opacity: .3; transform: translateY(24px); } to { opacity: 1; transform: none; } }
   }
 }
+
+/* ---------- Phones and tablets: the parts of the page in a second bar under the logo, swiped left and right ---------- */
+.navm { display: none; }
+@media (max-width: 1179px) {
+  .top .wrap .navm { --fl: 0px; --fr: 30px; flex: 1 0 100%; order: 3; display: flex; align-items: center; height: 46px; box-sizing: border-box; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 3px 4px; border-radius: 999px; background: rgba(8,10,24,0.55); border: 1px solid rgba(255,255,255,0.15); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%); transition: background-color 1.2s ease, border-color 1.2s ease; }
+  .navm::-webkit-scrollbar { display: none; }
+  .navm > a, .navm > button { position: relative; flex: none; display: block; box-sizing: border-box; height: 38px; margin: 0; padding: 0 14px; border: 0; border-radius: 999px; background: none; box-shadow: none; color: #e9ecf6; font: 600 12px/38px var(--text); letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; text-shadow: none; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color 1.2s ease, background-color .2s ease; }
+  .navm > * ~ :not([hidden])::before { content: ""; position: absolute; left: 0; top: 30%; bottom: 30%; width: 1px; background: rgba(255,255,255,0.16); pointer-events: none; }
+  .navm > a:active, .navm > button:active { background: rgba(255,255,255,0.08); }
+  .navm > a[aria-current="page"] { color: var(--amber); }
+  .navm > a:focus-visible, .navm > button:focus-visible { outline: 2px solid var(--amber); outline-offset: -2px; }
+  .hero.ink-day .navm { background: rgba(255,246,228,0.62); border-color: rgba(26,12,6,0.16); }
+  .hero.ink-day .navm > a, .hero.ink-day .navm > button { color: #1a0c06; }
+  .hero.ink-day .navm > * ~ :not([hidden])::before { background: rgba(26,12,6,0.2); }
+  .hero-grid { padding-top: 150px; }
+  .khero-in { padding-top: 186px; }
+}
+@media (max-width: 1179px) and (hover: hover) { .navm > a:hover, .navm > button:hover { background: rgba(255,255,255,0.08); } }
+@media (min-width: 768px) and (max-width: 1179px) { .navm > [data-donate] { display: none; } }
+@media (max-width: 640px) { .khero-in { padding-top: 154px; } }
+@media print { .navm { display: none; } }
 </style>
 </head>
 <body>
@@ -1239,8 +1260,27 @@ a.fomo:hover .fm { opacity: 0.18; transform: translateY(-50%) rotate(-6deg) scal
         <a class="navbuy" data-buy href="#" target="_blank" rel="noopener sponsored" hidden>Buy on Fomo</a>
         <button type="button" data-donate aria-haspopup="dialog" aria-controls="donate">Donate</button>
       </nav>
+      <nav class="navm" aria-label="Parts of the page"><a href="#numbers">Numbers</a><a href="#runners">Runners</a><a href="#hours">Playbook</a><a href="#proof">Proof</a><a href="#signals">Signals</a><a href="record.html">Record</a><button type="button" data-donate aria-haspopup="dialog" aria-controls="donate">Donate</button></nav>
     </div>
   </header>
+<script>
+/* the second bar: a fade on each side only while there is more to swipe to that way */
+(() => {
+  const n = document.querySelector(".navm");
+  if (!n) return;
+  const edge = () => {
+    const max = n.scrollWidth - n.clientWidth;
+    n.style.setProperty("--fl", n.scrollLeft > 2 ? "30px" : "0px");
+    n.style.setProperty("--fr", n.scrollLeft < max - 2 ? "30px" : "0px");
+  };
+  n.addEventListener("scroll", edge, { passive: true });
+  window.addEventListener("resize", edge);
+  edge();
+  const cur = n.querySelector('[aria-current="page"]');
+  if (cur) n.scrollLeft = Math.max(0, cur.offsetLeft - (n.clientWidth - cur.offsetWidth) / 2);
+  edge();
+})();
+</script>
 
   <div class="wrap hero-grid">
     <div class="hero-in" id="heroIn">
