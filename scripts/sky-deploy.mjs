@@ -16,7 +16,6 @@ export const liveOk = (ws) => /^wss:\/\/[a-z0-9.-]+\.workers\.dev\/live$/i.test(
 
 async function main() {
   if (!TOKEN || !ACCOUNT) { say("no Cloudflare secrets, the lanterns stay off"); return 0; }
-  try { await (await import("./cf-analytics.mjs")).probe(); } catch (e) { say("analytics probe failed:", e.message); }
   const code = await Promise.all(["worker/sky.js", "worker/wrangler.toml"].map((f) => readFile(new URL(f, ROOT), "utf8")));
   const hash = createHash("sha256").update(code.join("\n")).digest("hex").slice(0, 16);
   let prev = {};
