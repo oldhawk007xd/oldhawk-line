@@ -32,6 +32,7 @@
 <meta name="ohl-sponsor" content="">
 <meta name="ohl-buy" content="Fomo|https://fomo.family/r/oldhawksol">
 <meta name="ohl-cf-beacon" content="">
+<meta name="ohl-umami" content="af668eef-3bd1-4f09-97ab-8e23569415f1">
 <meta name="ohl-preview" content="">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1599,6 +1600,14 @@ a.fomo:hover .fm { opacity: 0.18; transform: translateY(-50%) rotate(-6deg) scal
     a.setAttribute("aria-label", `Buy on ${BUY.name}`);
     a.innerHTML = tick ? `<span class="by">Buy on</span>${FOMO_WORD}<span aria-hidden="true">→</span>` : `${FOMO_MARK}<span class="by">Buy on</span>${FOMO_WORD}`;
   };
+  /* Umami Cloud analytics: free, no cookies, so no banner. Counts only on oldhawkline.com, never in previews or tests. */
+  const UMAMI = setting("ohl-umami", "");
+  if (UMAMI && /^[0-9a-f-]{36}$/i.test(UMAMI) && !PREVIEW && /(^|\.)oldhawkline\.com$/i.test(location.hostname)) {
+    const su = document.createElement("script");
+    su.defer = true; su.src = "https://cloud.umami.is/script.js";
+    su.setAttribute("data-website-id", UMAMI); su.setAttribute("data-domains", "oldhawkline.com,www.oldhawkline.com");
+    document.head.appendChild(su);
+  }
   /* optional: Cloudflare Web Analytics, free and cookie-free, so the traffic can be shown to sponsors */
   const BEACON = setting("ohl-cf-beacon", "");
   if (BEACON && /^[A-Za-z0-9]{16,64}$/.test(BEACON) && !PREVIEW) {
