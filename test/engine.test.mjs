@@ -70,6 +70,26 @@ check("look-alikes left out: shallow coins, a ticker launched three times, a cop
   for (const t of ["OILX", "DEEPX"]) assert.ok(!L.runners.some((x) => x.s === t), `${t} should not be a runner`);
   assert.ok(!L.runners.some((x) => x.s === "PNUT" && x.ad), "an on-chain PNUT copy should not be a runner");
 });
+check("a CoinGecko listing under 10 days old counts only if it passes the on-chain checks", () => {
+  const DAYMS = 86400000, iso = (d) => new Date(NOW - d * DAYMS).toISOString();
+  const rr = JSON.parse(JSON.stringify(raw));
+  const base = rr.cgMemes.data.find((c) => c.id === "npc");
+  const cg = (id, symbol, name, mc, days) => ({ ...base, id, symbol, name, market_cap: mc, total_volume: mc * 0.05, price_change_percentage_24h: 333, atl_date: iso(days), ath_date: iso(days / 3) });
+  rr.cgMemes.data.push(cg("demo-sword", "dsword", "Demo Sword", 19e6, 1.3), cg("demo-young-thin", "dythin", "Demo Young Thin", 21e6, 1.2), cg("demo-young-real", "dyreal", "Demo Young Real", 40e6, 4), cg("demo-young-quiet", "dyquiet", "Demo Young Quiet", 30e6, 12));
+  const tpl = rr.codex.data.results.find((x) => x.token.symbol === "DEMOA");
+  const onchain = (symbol, name, mc, holders, days) => ({ ...JSON.parse(JSON.stringify(tpl)), circulatingMarketCap: String(mc), marketCap: String(mc), holders, token: { ...JSON.parse(JSON.stringify(tpl.token)), address: `${symbol}Young`, symbol, name, createdAt: Math.floor((NOW - days * DAYMS) / 1000) } });
+  rr.codex.data.results.push(onchain("DYTHIN", "Demo Young Thin", 21e6, 553, 1.2), onchain("DYREAL", "Demo Young Real", 40e6, 9000, 4));
+  const L2 = compute(rr, { now: NOW, history: [] }).ladder;
+  const has = (s) => L2.runners.some((x) => x.s === s);
+  assert.ok(!has("DSWORD"), "only CoinGecko knows it, 1 day old: held out");
+  assert.ok(!has("DYTHIN"), "seen on-chain but 553 holders for $21M: held out");
+  assert.ok(has("DYREAL"), "seen on-chain with 9,000 holders: counted");
+  assert.equal(L2.runners.find((x) => x.s === "DYREAL").ad, "DYREALYoung", "and linked to its token");
+  assert.ok(has("DYQUIET"), "12 days old: a listing is enough again");
+  assert.deepEqual(L2.young.map((x) => x.symbol).sort(), ["DSWORD", "DYTHIN"]);
+  assert.equal(L2.onchain.why["young shallow"], 1);
+  assert.equal(L.young.length, 0, "the normal fixture has no young listings");
+});
 check("rigged markets, measured on the coins in the screenshots", () => {
   assert.equal(rigged({ a: 0.2, q: { ub: 1748, us: 15, tx: 2896, sus: 98.869 } }), "held", "DOTF: insiders hold 99%");
   assert.equal(rigged({ a: 2, q: { ub: 2910, us: 7, tx: 33304, sus: 1 } }), "oneway", "2,910 buyers, 7 sellers");
