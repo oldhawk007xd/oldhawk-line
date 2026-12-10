@@ -19,7 +19,10 @@ await mkdir(DATA, { recursive: true });
 /* The method without live values, so the site can show every rule even before a reading exists */
 await write("method.json", blank());
 const prev = await read("latest.json", null);
-const history = await read("history.json", { v: 2, days: [] });
+const history = await read("history.json", { v: 3, days: [] });
+/* v3, 10 Dec 2026: the runner ladder gained a $5M floor in front of $10M. Older days keep their floor counts one place
+   further on, with nothing known for $5M, so position 0 is always the lowest floor and never mixes the two. */
+if (history.v !== 3) for (const d of history.days) if (Array.isArray(d.n) && d.n.length === 7) d.n = [null, ...d.n];
 const alerts = await read("alerts.json", { v: 2, state: null, log: [] });
 
 /* On-chain data from Codex is refreshed every CODEX_EVERY_MIN minutes (120 by default) and kept in between in
@@ -105,7 +108,7 @@ if (reading.line != null) {
   const days = history.days.filter((d) => d.d !== row.d);
   days.push(row);
   days.sort((a, b) => (a.d < b.d ? -1 : 1));
-  await write("history.json", { v: 2, days });
+  await write("history.json", { v: 3, days });
 }
 
 /* The runner ladder's own record (data/ladder.json): the floor of every coin above $10M at each daily close, and

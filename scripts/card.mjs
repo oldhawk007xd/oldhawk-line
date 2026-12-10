@@ -1,6 +1,6 @@
 /* Draws the share card that X and other sites show for the link: today's Line as the site's first screen.
    One night sky whose hour follows the reading (22:00 at 0, dawn 06:30 at 100), one star for every memecoin above
-   $10M (the same places as the star map on the site), and on the horizon the Line as a fuse: lit from 0 to the
+   $5M (the same places as the star map on the site), and on the horizon the Line as a fuse: lit from 0 to the
    reading, the gate at 45, the six season checks as lamps. The whole horizon lights only when the Season Flag is on.
    Runs in the deploy job, so the picture is never committed. Needs, installed with --no-save:
    @resvg/resvg-js, @expo-google-fonts/ibm-plex-sans, @expo-google-fonts/ibm-plex-mono.
@@ -58,7 +58,7 @@ const SKY = ka[1].map((c, i) => mix(c, kb[1][i], kt));
 const dawn = smooth((L - 45) / 55);          /* 0 through the night, 1 at dawn */
 const starFade = 1 - 0.86 * smooth((L - 50) / 50);
 
-/* the stars: a fixed field of faint ones, and one for every runner above $10M, placed as on the site's star map */
+/* the stars: a fixed field of faint ones, and one for every runner above $5M, placed as on the site's star map */
 const rnd = ((s) => () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; })(20241209);
 let field = "";
 for (let i = 0; i < 190; i++) {
@@ -66,24 +66,24 @@ for (let i = 0; i < 190; i++) {
   field += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${rr.toFixed(2)}" fill="${c}" fill-opacity="${o.toFixed(2)}"/>`;
 }
 const STAR_TINT = { sol: "#d2c4ff", base: "#b9d2ff", bsc: "#ffe7b5", hood: "#c9f5d9" };
-const runners = r.ladder && Array.isArray(r.ladder.runners) ? r.ladder.runners.filter((q) => q && q.s && q.m >= 1e7) : [];
+const runners = r.ladder && Array.isArray(r.ladder.runners) ? r.ladder.runners.filter((q) => q && q.s && q.m >= 5e6) : [];
 const fresh = new Set((r.ladder && Array.isArray(r.ladder.newWeek) ? r.ladder.newWeek : []).map((q) => `${q.s}|${q.c}`));
 const SX0 = 640, SX1 = 1136, STOP = 74, SBOT = HZ - 58;
 const hsh = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return ((h >>> 0) % 10000) / 10000; };
-const lo = 7, hi = runners.length ? Math.max(10.3, Math.log10(runners[0].m) + 0.14) : 10.3;
+const lo = Math.log10(5e6), hi = runners.length ? Math.max(10.3, Math.log10(runners[0].m) + 0.14) : 10.3;
 const yOf = (m) => SBOT - (Math.log10(m) - lo) / (hi - lo) * (SBOT - STOP);
 /* words on the sky and the sea keep a dark edge, so they read over the moon's light */
 const T = (x, y, body, attr) => `<text x="${f1(x)}" y="${f1(y)}" ${attr} filter="url(#halo)">${body}</text>`;
 const MONO_S = 'font-family="IBM Plex Mono" font-weight="500"', MONO_B = 'font-family="IBM Plex Mono" font-weight="600"';
 let alt = "", stars = "", names = "";
 if (runners.length) {
-  for (const [m, lab] of [[1e7, "$10M"], [1e8, "$100M"], [1e9, "$1B"], [1e10, "$10B"]]) {
+  for (const [m, lab] of [[5e6, "$5M"], [1e8, "$100M"], [1e9, "$1B"], [1e10, "$10B"]]) {
     alt += `<line x1="${SX0 - 14}" y1="${f1(yOf(m))}" x2="${SX1 - 46}" y2="${f1(yOf(m))}" stroke="#ffffff" stroke-opacity="${(0.10 * starFade + 0.04).toFixed(2)}" stroke-dasharray="2 7"/>`;
     alt += `<text x="${SX1}" y="${f1(yOf(m) + 4)}" text-anchor="end" ${MONO_S} font-size="11.5" fill="#ffffff" fill-opacity="${(0.42 * starFade + 0.2).toFixed(2)}">${lab}</text>`;
   }
   const placed = [];
   runners.forEach((q, i) => {
-    const x = SX0 + (SX1 - SX0 - 60) * hsh(`${q.s}${q.n || ""}${q.c || ""}`), y = yOf(q.m), k = Math.max(0, Math.log10(q.m) - 7), rr = 1.15 + k * 1.25, c = STAR_TINT[q.c] || "#ffffff";
+    const x = SX0 + (SX1 - SX0 - 60) * hsh(`${q.s}${q.n || ""}${q.c || ""}`), y = yOf(q.m), k = Math.max(0, Math.log10(q.m) - 6.7), rr = 1.1 + k * 1.2, c = STAR_TINT[q.c] || "#ffffff";
     stars += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(3 + rr * 3.2)}" fill="url(#sg-${STAR_TINT[q.c] ? q.c : "w"})" opacity="${(0.75 * starFade).toFixed(2)}"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${rr.toFixed(2)}" fill="${mix(c, "#ffffff", 0.55)}" fill-opacity="${(0.35 + 0.65 * starFade).toFixed(2)}"/>`;
     if (fresh.has(`${q.s}|${q.c}`)) stars += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(rr + 5.5)}" fill="none" stroke="#14F195" stroke-opacity="0.9" stroke-width="1.2"/>`;
     if (i < 9 && /^[\x20-\x7e]+$/.test(q.s)) {
@@ -208,7 +208,7 @@ ${fuse}
 <text x="${zx}" y="256" font-family="IBM Plex Sans" font-size="21" letter-spacing="3" fill="#ededed">${esc(z.name.toUpperCase())}</text>
 <text x="${zx}" y="302" font-family="IBM Plex Mono" font-weight="500" font-size="26" fill="#c9cfdc">/ 100</text>
 <text x="72" y="378" font-family="IBM Plex Sans" font-weight="600" font-size="50" letter-spacing="-1" fill="#ffffff">${esc(headline)}</text>
-${nStars ? `<text x="72" y="414" font-family="IBM Plex Sans" font-size="20" fill="#c9cfdc">One star for every memecoin above $10M.</text>` : ""}
+${nStars ? `<text x="72" y="414" font-family="IBM Plex Sans" font-size="20" fill="#c9cfdc">One star for every memecoin above $5M.</text>` : ""}
 <text x="72" y="528" font-family="IBM Plex Sans" font-size="23" fill="#d5dae6">${rule}</text>
 ${stats ? `<text x="72" y="562" font-family="IBM Plex Sans" font-size="21" fill="#d5dae6">${stats}</text>` : ""}
 <text x="72" y="604" font-family="IBM Plex Sans" font-size="17" fill="#a3abc0">${esc(stamp)}</text>

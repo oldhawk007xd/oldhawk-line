@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Oldhawk Line: the memecoin cycle as one night sky. 0 is the January 2024 bottom, 100 the December 2024 top. Season starts when the reading crosses the Line at 45. Live every 30 minutes, every memecoin from $10M up as a star.">
 <meta property="og:title" content="Oldhawk Line: what time is it in memecoins?">
-<meta property="og:description" content="A live, rules-based memecoin cycle index. When to buy, when to sell, and every runner from $10M up.">
+<meta property="og:description" content="A live, rules-based memecoin cycle index. When to buy, when to sell, and every runner from $5M up.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="og.jpg">
 <meta property="og:image:width" content="1200">
@@ -290,7 +290,7 @@ section.band > .wrap { padding-block: 96px; }
 
 /* ---------- Runners ---------- */
 #runners { background: linear-gradient(180deg, #02030a 0%, var(--bg) 100%); }
-.tiers { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin-bottom: 28px; }
+.tiers { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; margin-bottom: 28px; }
 .tier { border: 1px solid var(--rule2); border-radius: 14px; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .tier .n { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: 46px; line-height: 0.9; }
 .tier .l { font-size: 13px; letter-spacing: 0.1em; color: var(--dim); }
@@ -877,7 +877,7 @@ a.fomo:hover .fm { opacity: 0.18; transform: translateY(-50%) rotate(-6deg) scal
 .rail .rxm { width: 12px; height: 7.6px; fill: #eaedff; filter: drop-shadow(0 0 5px rgba(140,130,255,0.7)); }
 .rail .rx-buy .fw { width: 40px; height: 12.8px; margin-left: 7px; vertical-align: -2px; fill: currentColor; }
 
-/* ---------- the night hero: a real sky drawn live, every memecoin above $10M a star ----------
+/* ---------- the night hero: a real sky drawn live, every memecoin above $5M a star ----------
    The cycle is one night: 22:00 at the bottom of the last cycle, 06:30 and dawn at its top. The sky and the
    sea are computed in the browser (#skyGL); the old painted scene and the dial stay in the file, hidden and idle. */
 .hero.nt { --hz: 560px; --lx: 62%; --heroDim: #c6ccdb; min-height: 100svh; }
@@ -1302,8 +1302,8 @@ a.fomo:hover .fm { opacity: 0.18; transform: translateY(-50%) rotate(-6deg) scal
         <a class="btn ghostbtn" id="shareBtn" href="https://x.com/intent/post" target="_blank" rel="noopener">Share the sky</a>
       </div>
     </div>
-    <div class="starmap" id="starmap" role="img" aria-label="Every memecoin above $10M drawn as a star: the higher it sits, the bigger it is. The same coins are listed in the table below.">
-      <p class="sm-cap">Every star is a memecoin above $10M. The higher it sits, the bigger it is.</p>
+    <div class="starmap" id="starmap" role="img" aria-label="Every memecoin above $5M drawn as a star: the higher it sits, the bigger it is. The same coins are listed in the table below.">
+      <p class="sm-cap">Every star is a memecoin above $5M. The higher it sits, the bigger it is.</p>
       <div class="sm-stars" id="smStars"></div>
       <div class="smcard" id="smCard" hidden></div>
     </div>
@@ -1360,7 +1360,7 @@ a.fomo:hover .fm { opacity: 0.18; transform: translateY(-50%) rotate(-6deg) scal
         <button type="button" data-view="now" aria-pressed="true">Today</button>
       </div>
       <div class="toggle-note">0 and 100 are fixed to the last cycle's bottom and top. Try any reading in the <a href="#hours">Playbook</a>.</div>
-      <a class="scrollcue" href="#runners">Every runner from $10M <span class="arr" aria-hidden="true">↓</span></a>
+      <a class="scrollcue" href="#runners">Every runner from $5M <span class="arr" aria-hidden="true">↓</span></a>
     </div>
   </div>
 </section>
@@ -1384,11 +1384,11 @@ a.fomo:hover .fm { opacity: 0.18; transform: translateY(-50%) rotate(-6deg) scal
 <section class="band" id="runners" aria-labelledby="runners-h">
   <div class="wrap">
     <div class="head-row">
-      <h2 class="serif" id="runners-h">Every memecoin from $10M up.</h2>
+      <h2 class="serif" id="runners-h">Every memecoin from $5M up.</h2>
       <p class="lead" id="runnersLead">Listed on exchanges and launched on-chain, counted live every 30 minutes.</p>
     </div>
     <div class="tiers" id="tiers"></div>
-    <div class="strip-box" id="stripBox"><svg id="strip" role="img" aria-label="Memecoins above $10M, placed by market cap"></svg></div>
+    <div class="strip-box" id="stripBox"><svg id="strip" role="img" aria-label="Memecoins above $5M, placed by market cap"></svg></div>
     <p class="strip-note" id="stripNote" hidden></p>
     <div class="legend" id="legend"></div>
     <div class="list lad" id="ladBox">
@@ -1944,7 +1944,7 @@ void main() {
   })();
 
   /* The painted sky of the Oldhawk Line. Every detail that carries data is drawn from the reading:
-     stars are memecoins from $10M (brighter = bigger), the moon fills with bottom signs, the lighthouse
+     stars are memecoins from $5M (brighter = bigger), the moon fills with bottom signs, the lighthouse
      shows the sell signals, boats are the week's launches, clouds are fear, waves are trading turnover.
      Pure canvas 2D. No images. */
   const OhlSky = (function () {
@@ -2293,7 +2293,7 @@ void main() {
         const x = c.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      /* ---------- stars: a fixed field, plus one star per memecoin from $10M ---------- */
+      /* ---------- stars: a fixed field, plus one star per memecoin from $5M ---------- */
       const spriteCache = new Map();
       function starSprite(ci, size, spikes) {
         const key = `${ci}:${size}:${spikes ? 1 : 0}:${S.dpr}`;
@@ -2393,7 +2393,7 @@ void main() {
             x = 8 + r() * (W - 16); y = H * (0.05 + 0.78 * Math.pow(r(), 1.2));
             if (!inText(x, y, 10)) break;
           }
-          const b = clamp((Math.log10(Math.max(d.m, 1e7)) - 7) / 3.4, 0, 1);
+          const b = clamp((Math.log10(Math.max(d.m, 5e6)) - 6.7) / 3.7, 0, 1);
           return { x, y, b, d, ci: [1, 2, 2, 3, 3, 3, 4, 5, 0][h % 9], ph: r() * TAU, f: 0.4 + r() * 1.4 };
         });
       }
@@ -3838,7 +3838,7 @@ void main() {
     return [
       R.market && R.market.memeMC ? `Memes <b>${usd(R.market.memeMC)}</b>` : "",
       dd != null ? (dd >= 0 ? `<b>${Math.round(dd * 100)}%</b> below the last top` : `<b>${Math.round(-dd * 100)}%</b> above the last top`) : "",
-      n10 != null ? `<b>${n10}</b> runners above $10M` : ""
+      n10 != null ? `<b>${n10}</b> runners above $5M` : ""
     ].filter(Boolean);
   }
   /* ---------- the lights under the Line ---------- */
@@ -3923,13 +3923,15 @@ void main() {
     let prev = null;
     try { prev = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { prev = null; }
     const hits = R.boards.bottom.hits, n10 = R.ladder ? R.ladder.counts[0] : null, mc = R.market && R.market.memeMC ? R.market.memeMC : null;
-    try { localStorage.setItem(KEY, JSON.stringify({ v: 1, at: new Date().toISOString(), r: R.at, line: c.line, hits, n10, mc })); } catch (e) { /* no storage here */ }
+    try { localStorage.setItem(KEY, JSON.stringify({ v: 1, at: new Date().toISOString(), r: R.at, line: c.line, hits, n10, lo: 5e6, mc })); } catch (e) { /* no storage here */ }
+    /* a visit stored before the $5M floor counted runners from $10M: that count is not compared */
+    if (prev && prev.lo !== 5e6) prev.n10 = null;
     if (!prev || prev.v !== 1 || prev.r === R.at || !isFinite(Date.parse(prev.at)) || Date.now() - Date.parse(prev.at) < 45 * 60000) return;
     const pl = (n, w) => `<b>${n}</b> ${w}${n === 1 ? "" : "s"}`;
     const out = [];
     if (prev.line != null && prev.line !== c.line) { const d = c.line - prev.line; out.push([`the Line ${d < 0 ? "fell" : "rose"} ${pl(Math.abs(d), "point")}`, "The Line", prev.line, c.line]); }
     if (prev.hits != null && prev.hits !== hits) { const d = hits - prev.hits; out.push([d === 1 ? `a <b>${ordw(hits)}</b> bottom light came on` : d > 0 ? `${pl(d, "more bottom light")} came on` : `${pl(-d, "bottom light")} went off`, "Bottom lights", `${prev.hits}/8`, `${hits}/8`]); }
-    if (prev.n10 != null && n10 != null && prev.n10 !== n10) { const d = n10 - prev.n10; out.push([d < 0 ? `${pl(-d, "runner")} fell under $10M` : `${pl(d, "new runner")} above $10M`, "Runners above $10M", prev.n10, n10]); }
+    if (prev.n10 != null && n10 != null && prev.n10 !== n10) { const d = n10 - prev.n10; out.push([d < 0 ? `${pl(-d, "runner")} fell under $5M` : `${pl(d, "new runner")} above $5M`, "Runners above $5M", prev.n10, n10]); }
     if (prev.mc && mc && Math.abs(mc / prev.mc - 1) >= 0.01) { const p = (mc / prev.mc - 1) * 100; out.push([`memes ${p < 0 ? "fell" : "rose"} <b>${Math.abs(p).toFixed(1)}%</b>`, "Meme market", usd(prev.mc), usd(mc)]); }
     if (!out.length) return;
     const gap = Date.now() - Date.parse(prev.at), pd = new Date(prev.at);
@@ -4100,7 +4102,7 @@ void main() {
     const c = current();
     const n10 = R && R.ladder ? R.ladder.counts[0] : null;
     const t = c && !c.ghost
-      ? `Oldhawk Line: ${c.line}/100, ${c.zone.name}. Memecoin season starts when the reading crosses 45.${n10 != null ? ` ${n10} memes above $10M right now.` : ""} Live, rules only:`
+      ? `Oldhawk Line: ${c.line}/100, ${c.zone.name}. Memecoin season starts when the reading crosses 45.${n10 != null ? ` ${n10} memes above $5M right now.` : ""} Live, rules only:`
       : "Oldhawk Line: memecoin season starts when the reading crosses the Line at 45. Live, rules only:";
     /* the day in the link makes X fetch a fresh card, with today's Line on it */
     const base = /^https?:/.test(location.href) ? location.href.split("#")[0].split("?")[0] : "";
@@ -4341,7 +4343,7 @@ void main() {
   const tip = $("skytip");
   function skyTipText(h) {
     if (h.kind === "star" && h.d.y) return `<b>A coin under 10 days old</b><small>${usd(h.d.m)}${SEP}counted, named once it is 10 days old</small>`;
-    if (h.kind === "star") { const x = h.d; return `<b>${esc(x.s)}</b>${x.n ? `${SEP}${esc(x.n)}` : ""}<small>${usd(x.m)}${x.d != null ? `${SEP}${pct(x.d)} in 24h` : ""}${SEP}one star per memecoin from $10M</small>`; }
+    if (h.kind === "star") { const x = h.d; return `<b>${esc(x.s)}</b>${x.n ? `${SEP}${esc(x.n)}` : ""}<small>${usd(x.m)}${x.d != null ? `${SEP}${pct(x.d)} in 24h` : ""}${SEP}one star per memecoin from $5M</small>`; }
     if (h.kind === "moon") { const n = Math.round(h.f * 8); return `<b>The moon: ${n} of 8 bottom signs</b><small>Full at 8. From 5 the buy zone is open.</small>`; }
     if (h.kind === "lighthouse") return h.light ? `<b>The lighthouse: ${h.light === "sell" ? "red, sell now" : h.light === "nobuys" ? "amber, no new buys" : "green, quiet"}</b><small>It shows the sell signals: amber at 1, red at 3.</small>` : "<b>The lighthouse</b><small>Shows the sell signals once there is a reading.</small>";
     if (h.kind === "lantern") return h.you ? "<b>You</b><small>your lantern, while this page is open</small>" : "<b>Someone watching the sky</b><small>one lantern for everyone here right now</small>";
@@ -4438,7 +4440,7 @@ void main() {
         { key: "x", k: "Bottom to top", v: hot / cold, f: "x1", s: "In eleven months, from 22:00 to dawn." },
         { key: "cross", k: "Season starts at", v: 45, f: "int", s: "The moment the reading crosses the Line." },
         { key: "inputs", k: "Live readings", v: R.inputs.length, f: "int", s: `Pulled from ${nSrc} public sources on every update.` },
-        { key: "floors", k: "Runner floors", v: 7, f: "int", s: "From $10M to $10B, every coin counted." },
+        { key: "floors", k: "Runner floors", v: 8, f: "int", s: "From $5M to $10B, every coin counted." },
         { key: "chains", k: "Chains watched", v: oc.length, f: "int", s: oc.length > 1 ? `${oc.slice(0, -1).join(", ")} and ${oc[oc.length - 1]}, plus the exchanges.` : "Plus the exchanges." },
         { key: "day", k: "Updates a day", v: 48, f: "int", s: "One every 30 minutes, around the clock." }
       ];
@@ -4457,10 +4459,10 @@ void main() {
     return [
       { key: "mc", k: "Meme market cap", v: m.memeMC || null, f: "usd", s: ch != null ? `<span class="${ch > 0 ? "up" : ch < 0 ? "down" : ""}">${pct(ch)}</span> in the last 24 hours.` : "CoinGecko Meme category." },
       { key: "dd", k: dd != null && dd < 0 ? "Above the last top" : "Below the last top", v: dd != null ? Math.abs(dd) * 100 : null, f: "p0", s: "The top was $150.6B, on December 9, 2024." },
-      { key: "n10", k: "Runners from $10M", v: L ? L.counts[0] : null, f: "int", s: L ? `${L.counts[2]} above $100M, ${L.counts[4]} above $1B.` : na },
+      { key: "n10", k: "Runners from $5M", v: L ? L.counts[0] : null, f: "int", s: L ? `${L.counts[1]} above $10M, ${L.counts[3]} above $100M, ${L.counts[5]} above $1B.` : na },
       { key: "best", k: "Top trending gainer", v: best ? best.d : null, f: "sp1", cls: "up", s: best ? `${esc(best.s)}${best.n ? `${SEP}${esc(best.n)}` : ""}${SEP}${usd(best.m)}` : L && L.trending ? "No trending coin is up over 24 hours." : na },
       { key: "breadth", k: "Runners up, 24h", v: withD.length ? nUp / withD.length * 100 : null, f: "p0", s: withD.length ? `${nUp} up and ${nDown} down in the last 24 hours.` : na },
-      { key: "nw", k: "New this week", v: L ? L.newWeekCount : null, f: "int", s: L ? `Above $10M and under 7 days old.${radar ? ` ${radar.length >= 40 ? "40 or more" : radar.length} launch${radar.length === 1 ? "" : "es"} of the week already above $1M.` : ""}` : na },
+      { key: "nw", k: "New this week", v: L ? L.newWeekCount : null, f: "int", s: L ? `Above $5M and under 7 days old.${radar ? ` ${radar.length >= 40 ? "40 or more" : radar.length} launch${radar.length === 1 ? "" : "es"} of the week already above $1M.` : ""}` : na },
       { key: "pump", k: "pump.fun revenue", v: pumpIn && pumpIn.status === "live" ? pumpIn.x : null, f: "m2", s: pumpIn && pumpIn.status === "live" ? "A day, 7-day average, from DefiLlama." : na },
       { key: "fng", k: "Fear and Greed", v: m.fng ? m.fng.value : null, f: "int", s: m.fng ? `${esc(m.fng.label)}, crypto as a whole.` : na }
     ];
@@ -4526,12 +4528,12 @@ void main() {
     const L = R && R.ladder;
     const box = $("stripBox");
     const W = clamp(Math.round(box.clientWidth || 1200), 720, 1200), Hh = 340;
-    const x0 = 46, x1 = W - 34, lo = 7, hi = Math.log10(25e9);
-    const X = (m) => x0 + (Math.log10(Math.max(m, 1e7)) - lo) / (hi - lo) * (x1 - x0);
+    const x0 = 46, x1 = W - 34, lo = Math.log10(4.4e6), hi = Math.log10(25e9);
+    const X = (m) => x0 + (Math.log10(Math.max(m, 5e6)) - lo) / (hi - lo) * (x1 - x0);
     const svg = $("strip");
     svg.setAttribute("viewBox", `0 0 ${W} ${Hh}`);
     svg.setAttribute("width", String(W)); svg.setAttribute("height", String(Hh));
-    const tiers = L ? L.tiers : [10e6, 50e6, 100e6, 500e6, 1e9, 5e9, 10e9].map((m, i) => ({ min: m, label: ["$10M", "$50M", "$100M", "$500M", "$1B", "$5B", "$10B"][i], scored: i >= 2, count: null }));
+    const tiers = L ? L.tiers : [5e6, 10e6, 50e6, 100e6, 500e6, 1e9, 5e9, 10e9].map((m, i) => ({ min: m, label: ["$5M", "$10M", "$50M", "$100M", "$500M", "$1B", "$5B", "$10B"][i], scored: i >= 3, count: null }));
     const obstacles = [];
     let s = `<defs><filter id="dg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter></defs>`;
     tiers.forEach((t) => {
@@ -4573,7 +4575,7 @@ void main() {
     placed.forEach((p) => {
       const r = p.d, ci = chainInfo(r.c);
       const tip = r.y ? `A coin under 10 days old: ${usd(r.m)}, ${ci.name}${r.lp ? `, ${r.lp}` : ""}. Counted, named once it is 10 days old.` : `${r.s}${r.n ? ` (${r.n})` : ""}: ${usd(r.m)}, ${ci.name}${r.lp ? `, ${r.lp}` : ""}${r.a != null ? `, ${r.a} days old` : ""}`;
-      dots.push(`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r}" fill="${ci.color}" fill-opacity="${r.t >= 2 ? 0.95 : 0.75}"><title>${esc(tip)}</title></circle>`);
+      dots.push(`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r}" fill="${ci.color}" fill-opacity="${tiers[r.t] && tiers[r.t].scored ? 0.95 : 0.75}"><title>${esc(tip)}</title></circle>`);
       if (r.f && r.f.includes("N")) rings.push(`<circle class="pulse" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r + 1}" fill="none" stroke="#14F195" stroke-width="1.5"></circle>`);
     });
     /* Names for the biggest coins, each in the first free spot around its dot, or none */
@@ -4604,7 +4606,7 @@ void main() {
       $("runnersLead").textContent = blank
         ? (PREVIEW ? "On the live site each dot is one coin, placed at its market cap: exchanges and on-chain, refreshed every 30 minutes." : "The first count appears with the first reading, then every 30 minutes.")
         : "CoinGecko did not answer on the last update, so the runners are not counted this time.";
-      const labels = ["$10M", "$50M", "$100M", "$500M", "$1B", "$5B", "$10B"], hot = [null, null, "~120", "~35", "~18", "~3", "3"];
+      const labels = ["$5M", "$10M", "$50M", "$100M", "$500M", "$1B", "$5B", "$10B"], hot = [null, null, null, "~120", "~35", "~18", "~3", "3"];
       $("tiers").innerHTML = labels.map((l, i) => `<div class="tier reveal ${i >= 2 ? "scored" : ""}"><span class="n">n/a</span><span class="l">${l}+</span><span class="h">${i >= 2 ? `last top ${hot[i]}` : "counted, not scored yet"}</span></div>`).join("");
       /* no coins to place: no empty chart, only the note */
       $("stripBox").hidden = true;
@@ -4619,7 +4621,7 @@ void main() {
     $("stripNote").hidden = true;
     $("stripBox").hidden = false;
     const chainsLive = L.byChain.filter((c) => c.id !== "listed").length;
-    $("runnersLead").textContent = `${L.counts[0]} memecoins above $10M right now${chainsLive ? `, on ${chainsLive} chain${chainsLive === 1 ? "" : "s"} plus the exchanges` : ""}. Each dot is one coin, placed at its market cap. Only the floors from $100M up feed the Line.`;
+    $("runnersLead").textContent = `${L.counts[0]} memecoins above $5M right now${chainsLive ? `, on ${chainsLive} chain${chainsLive === 1 ? "" : "s"} plus the exchanges` : ""}. Each dot is one coin, placed at its market cap. Only the floors from $100M up feed the Line.`;
     $("tiers").innerHTML = L.tiers.map((t, i) => `<div class="tier reveal ${t.scored ? "scored" : ""}"><span class="n" data-key="t${i}" data-cv="${t.count}" data-cf="int">${t.count}</span><span class="l">${esc(t.label)}+</span><span class="h">${t.scored ? `last top ${t.est ? "~" : ""}${t.hot}` : "counted, not scored yet"}</span></div>`).join("");
     if (waiting("tiers")) onView($("tiers"), "tiers", () => countIn($("tiers")));
     drawStrip();
@@ -5071,7 +5073,7 @@ void main() {
      last close and the one a week before, floor by floor, then what became of the coins that stood on the ladder
      the day the record began. All of it is worked out by the update job (lib/ladder.mjs) and read from
      data/ladder.json; a coin too young to be named comes without a name and is only counted. ---------- */
-  const LAD_FLOORS = ["$10M", "$50M", "$100M", "$500M", "$1B", "$5B", "$10B"], LAD_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const LAD_FLOORS = ["$5M", "$10M", "$50M", "$100M", "$500M", "$1B", "$5B", "$10B"], LAD_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const ladDay = (d, year) => { const p = String(d).split("-"); return `${Number(p[2])} ${LAD_MON[Number(p[1]) - 1]}${year ? ` ${p[0]}` : ""}`; };
   function renderLadder() {
     const box = $("ladBody"), lead = $("ladLead");
@@ -5087,11 +5089,11 @@ void main() {
     if (w) {
       const today = new Date().toISOString().slice(0, 10) === w.to;
       lead.textContent = `Who climbed a floor, who slipped and who fell off, from the close of ${ladDay(w.from)} to ${today ? "the latest reading" : `the close of ${ladDay(w.to)}`}. A coin stands on the highest floor it has cleared.`;
-      h += `<div class="lad-sum"><div class="up"><b>${w.up.length}</b><span>climbed a floor</span></div><div class="down"><b>${w.down.length}</b><span>slipped a floor</span></div><div><b>${w.joined.length}</b><span>joined at $10M or higher</span></div><div class="off"><b>${w.left.length}</b><span>fell off the ladder</span></div></div>`;
+      h += `<div class="lad-sum"><div class="up"><b>${w.up.length}</b><span>climbed a floor</span></div><div class="down"><b>${w.down.length}</b><span>slipped a floor</span></div><div><b>${w.joined.length}</b><span>joined at $5M or higher</span></div><div class="off"><b>${w.left.length}</b><span>fell off the ladder</span></div></div>`;
       let rows = "", i = 0;
       for (let t = LAD_FLOORS.length - 1; t >= 0; t--) {
         const up = w.up.filter((r) => r.t === t), down = w.down.filter((r) => r.t === t), joined = w.joined.filter((r) => r.t === t);
-        const now = w.now[t] || 0, then = w.then[t] || 0;
+        const now = w.now[t] || 0, known = w.then[t] != null, then = w.then[t] || 0;
         let m = "";
         if (up.length) m += `<i>Up from below:</i>${chips(up, "up")}${tooYoung(up)}`;
         for (const from of [...new Set(down.map((r) => r.from))].sort((a, b) => a - b)) { const g = down.filter((r) => r.from === from); m += `<i>Down from ${LAD_FLOORS[from]}:</i>${chips(g, "down")}${tooYoung(g)}`; }
@@ -5099,10 +5101,10 @@ void main() {
         const wentUp = w.up.filter((r) => r.from === t).length, wentDown = w.down.filter((r) => r.from === t).length, fell = w.left.filter((r) => r.t === t).length;
         const gone = [wentUp ? `${wentUp} went up a floor` : "", wentDown ? `${wentDown} went down a floor` : "", fell ? `${fell} fell off` : ""].filter(Boolean).join(", ");
         if (gone) m += `<i class="gone">${m ? "From here: " : ""}${gone}.</i>`;
-        if (!m) m = now || then ? "No one moved here this week." : "Empty.";
-        rows += `<div class="lad-row${up.length || down.length || joined.length ? " has" : ""}" style="--i:${i++}" data-floor="${t}"><div class="lad-f">${LAD_FLOORS[t]}</div><div class="lad-n${now ? "" : " zero"}">${now}<small class="${now > then ? "up" : now < then ? "down" : ""}">${now === then ? "same" : `was ${then}`}</small></div><div class="lad-m">${m}</div></div>`;
+        if (!m) m = !known ? `A new floor, kept since ${ladDay(w.wide || w.to)}: its moves show from next week.` : now || then ? "No one moved here this week." : "Empty.";
+        rows += `<div class="lad-row${up.length || down.length || joined.length ? " has" : ""}" style="--i:${i++}" data-floor="${t}"><div class="lad-f">${LAD_FLOORS[t]}</div><div class="lad-n${now ? "" : " zero"}">${now}<small class="${!known ? "" : now > then ? "up" : now < then ? "down" : ""}">${!known ? "new floor" : now === then ? "same" : `was ${then}`}</small></div><div class="lad-m">${m}</div></div>`;
       }
-      if (w.left.length) rows += `<div class="lad-row ground"><div class="lad-f">Under $10M</div><div class="lad-n zero"></div><div class="lad-m"><i>Fell off:</i>${chips(w.left, "off", (r) => `was ${usd(r.m)}`)}${tooYoung(w.left)}</div></div>`;
+      if (w.left.length) rows += `<div class="lad-row ground"><div class="lad-f">Under $5M</div><div class="lad-n zero"></div><div class="lad-m"><i>Fell off:</i>${chips(w.left, "off", (r) => `was ${usd(r.m)}`)}${tooYoung(w.left)}</div></div>`;
       h += `<div class="lad-rows" id="ladRows"><span class="lad-rail" aria-hidden="true"></span>${rows}</div>`;
     } else {
       lead.textContent = "Who climbed a floor, who slipped and who fell off between two daily closes. A coin stands on the highest floor it has cleared.";
@@ -5138,7 +5140,7 @@ void main() {
     const Ld = R && R.ladder, c = Ld && Array.isArray(Ld.counts) ? Ld.counts : null;
     if (!c || isBlank()) { el.innerHTML = ""; return; }
     const n7 = typeof Ld.newWeekCount === "number" ? Ld.newWeekCount : Array.isArray(Ld.newWeek) ? Ld.newWeek.length : null;
-    el.innerHTML = [["$10M and up", c[0]], ["$100M and up", c[2]], ["$1B and up", c[4]], ["New, 7 days", n7]].filter((x) => x[1] != null).map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("");
+    el.innerHTML = [["$5M and up", c[0]], ["$100M and up", c[3]], ["$1B and up", c[5]], ["New, 7 days", n7]].filter((x) => x[1] != null).map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("");
   }
   const STAR_TINT = { sol: "#d2c4ff", base: "#b9d2ff", bsc: "#ffe7b5", hood: "#c9f5d9" };
   const CHAIN_NAME = { listed: "Listed on exchanges", sol: "Solana", base: "Base", bsc: "BNB Chain", hood: "Robinhood Chain", eth: "Ethereum" };
@@ -5146,20 +5148,20 @@ void main() {
   function renderStars() {
     const box = $("smStars"), sm = $("starmap");
     if (!box || !sm) return;
-    const rs = R && !isBlank() && R.ladder && Array.isArray(R.ladder.runners) ? R.ladder.runners.filter((r) => r && r.s && r.m >= 1e7) : [];
+    const rs = R && !isBlank() && R.ladder && Array.isArray(R.ladder.runners) ? R.ladder.runners.filter((r) => r && r.s && r.m >= 5e6) : [];
     $("smCard").hidden = true;
     sm.classList.toggle("empty", !rs.length);
     const W = box.clientWidth, Hh = box.clientHeight;
     if (!rs.length || !W || !Hh) { box.innerHTML = ""; starList = []; return; }
-    const lo = 7, hi = Math.max(10.3, Math.log10(rs[0].m) + 0.14), top = 16, bot = Hh - 8;
+    const lo = Math.log10(5e6), hi = Math.max(10.3, Math.log10(rs[0].m) + 0.14), top = 16, bot = Hh - 8;
     const yOf = (m) => bot - (Math.log10(m) - lo) / (hi - lo) * (bot - top);
     const hsh = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return ((h >>> 0) % 10000) / 10000; };
     const fresh = new Set((Array.isArray(R.ladder.newWeek) ? R.ladder.newWeek : []).map((r) => `${r.s}|${r.c}`));
     let html = "";
-    for (const [m, lab] of [[1e7, "$10M"], [1e8, "$100M"], [1e9, "$1B"], [1e10, "$10B"]]) html += `<div class="sm-alt" style="top:${yOf(m).toFixed(1)}px"><span>${lab}</span></div>`;
+    for (const [m, lab] of [[5e6, "$5M"], [1e7, "$10M"], [1e8, "$100M"], [1e9, "$1B"], [1e10, "$10B"]]) html += `<div class="sm-alt" style="top:${yOf(m).toFixed(1)}px"><span>${lab}</span></div>`;
     const placed = [], labels = W < 520 ? 7 : 12;
     starList = rs.map((r, i) => {
-      const x = W * (0.11 + 0.84 * hsh(`${r.s}${r.n || ""}${r.c || ""}`)), y = yOf(r.m), sz = 1.6 + Math.max(0, Math.log10(r.m) - 7) * 1.7, c = STAR_TINT[r.c] || "#ffffff";
+      const x = W * (0.11 + 0.84 * hsh(`${r.s}${r.n || ""}${r.c || ""}`)), y = yOf(r.m), sz = 1.5 + Math.max(0, Math.log10(r.m) - 6.7) * 1.6, c = STAR_TINT[r.c] || "#ffffff";
       html += `<i class="sm-star${fresh.has(`${r.s}|${r.c}`) ? " new" : ""}" data-i="${i}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--s:${sz.toFixed(1)}px;--c:${c};--g1:${c}66;--g2:${c}22"></i>`;
       if (i < labels && /^[\x20-\x7e]+$/.test(r.s)) {
         const w = 14 + (r.s.length + 7) * 6.8, left = x + 8 + w > W - 44;
@@ -5369,7 +5371,7 @@ void main() {
     $("listEmpty").hidden = has;
     if (!has) {
       $("listTable").innerHTML = "";
-      $("listEmpty").textContent = isBlank() ? (PREVIEW ? "No live data in this preview. On the live site every coin from $10M up is listed here, by ticker and name." : "The list appears with the first reading.") : "Not listed on this update: the runner list needs CoinGecko.";
+      $("listEmpty").textContent = isBlank() ? (PREVIEW ? "No live data in this preview. On the live site every coin from $5M up is listed here, by ticker and name." : "The list appears with the first reading.") : "Not listed on this update: the runner list needs CoinGecko.";
       return;
     }
     const q = listQ.trim().toLowerCase();
@@ -5390,7 +5392,7 @@ void main() {
         const tick = href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(x.s)}</a>` : `<b>${esc(x.s)}</b>`;
         const where = [x.c === "listed" ? "Exchanges" : ci.name, x.lp].filter(Boolean).map(esc).join(SEP);
         const age = x.a != null ? `<small>${x.a < 1 ? "launched today" : `${x.a} day${x.a === 1 ? "" : "s"} old`}</small>` : "";
-        return `<tr><td class="rk">${x.rk}</td><td class="coin"><span class="cw">${logo(x)}<span>${tick}${x.n ? `<small>${esc(x.n)}</small>` : ""}${kolFlag(x)}</span></span></td><td class="w">${where}${age}</td><td class="num">${usd(x.m)}</td><td class="chg ${x.d > 0 ? "up" : x.d < 0 ? "down" : ""}">${pct(x.d)}</td><td class="fl"><span class="chip ${x.t >= 2 ? "yes" : "no"}">${esc(L.tiers[x.t].label)}+</span></td></tr>`;
+        return `<tr><td class="rk">${x.rk}</td><td class="coin"><span class="cw">${logo(x)}<span>${tick}${x.n ? `<small>${esc(x.n)}</small>` : ""}${kolFlag(x)}</span></span></td><td class="w">${where}${age}</td><td class="num">${usd(x.m)}</td><td class="chg ${x.d > 0 ? "up" : x.d < 0 ? "down" : ""}">${pct(x.d)}</td><td class="fl"><span class="chip ${L.tiers[x.t] && L.tiers[x.t].scored ? "yes" : "no"}">${esc(L.tiers[x.t] ? L.tiers[x.t].label : "")}+</span></td></tr>`;
       }).join("") : `<tr><td colspan="6" class="empty">${listF === "trend" ? "No coin passes the trending checks right now." : listF === "gain" ? "No coin is up over the last 24 hours." : "No coin matches."}</td></tr>`
     }</tbody>`;
     $("listMore").hidden = Boolean(listAll || q || total <= 25);
@@ -5496,7 +5498,7 @@ void main() {
     const item = (icon, html, color) => `<span class="ki"${color ? ` style="color:${color}"` : ""}>${KEY_ICON[icon]}<span>${html}</span></span>`;
     if (blank) {
       el.innerHTML = `<span class="kh">Read the sky${PREVIEW ? ", on the live site" : ""}</span>`
-        + item("star", "Stars: memecoins from $10M") + item("moon", "Moon: the bottom signs") + item("light", "Lighthouse: the sell signals", "#fff1c8")
+        + item("star", "Stars: memecoins from $5M") + item("moon", "Moon: the bottom signs") + item("light", "Lighthouse: the sell signals", "#fff1c8")
         + item("boat", "Boats: the week's launches") + item("cloud", "Clouds: fear") + item("wave", "Waves: trading turnover");
       return;
     }
@@ -5509,7 +5511,7 @@ void main() {
     /* the counts are what the painting holds, so a viewer who counts gets the same number */
     const ns = sky.state.dataStars.length, nb = sky.state.boats.length, tb = d.boats.length;
     keyCounts = skyCounts();
-    const starTxt = n10 == null ? "Stars: memecoins from $10M" : ns >= n10 ? `<b>${n10}</b> stars, one per memecoin from $10M` : `<b>${ns}</b> stars, the biggest of ${n10} memecoins from $10M`;
+    const starTxt = n10 == null ? "Stars: memecoins from $5M" : ns >= n10 ? `<b>${n10}</b> stars, one per memecoin from $5M` : `<b>${ns}</b> stars, the biggest of ${n10} memecoins from $5M`;
     const boatTxt = !radarLive ? "Boats: launches, need the Codex key" : nb >= tb ? `<b>${tb}</b> boat${tb === 1 ? "" : "s"}, the week's launches from $1M` : `<b>${nb}</b> boats, the biggest of the week's ${tb >= 40 ? "40 or more" : tb} launches from $1M`;
     el.innerHTML = `<span class="kh">Read the sky</span>`
       + item("star", starTxt)

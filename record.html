@@ -877,7 +877,7 @@ a.fomo:hover .fm { opacity: 0.18; transform: translateY(-50%) rotate(-6deg) scal
 .rail .rxm { width: 12px; height: 7.6px; fill: #eaedff; filter: drop-shadow(0 0 5px rgba(140,130,255,0.7)); }
 .rail .rx-buy .fw { width: 40px; height: 12.8px; margin-left: 7px; vertical-align: -2px; fill: currentColor; }
 
-/* ---------- the night hero: a real sky drawn live, every memecoin above $10M a star ----------
+/* ---------- the night hero: a real sky drawn live, every memecoin above $5M a star ----------
    The cycle is one night: 22:00 at the bottom of the last cycle, 06:30 and dawn at its top. The sky and the
    sea are computed in the browser (#skyGL); the old painted scene and the dial stay in the file, hidden and idle. */
 .hero.nt { --hz: 560px; --lx: 62%; --heroDim: #c6ccdb; min-height: 100svh; }
@@ -1428,7 +1428,7 @@ a.fomo:hover .fm { opacity: 0.18; transform: translateY(-50%) rotate(-6deg) scal
   <div class="wrap">
     <div class="head-row">
       <h2 class="serif" id="lad-h">The ladder.</h2>
-      <p class="lead">Every time a runner changed floor between two daily closes, and every climb to a floor a coin had not stood on before. A coin stands on the highest floor it has cleared: $10M, $50M, $100M, $500M, $1B, $5B, $10B.</p>
+      <p class="lead">Every time a runner changed floor between two daily closes, and every climb to a floor a coin had not stood on before. A coin stands on the highest floor it has cleared: $5M, $10M, $50M, $100M, $500M, $1B, $5B, $10B.</p>
     </div>
     <div id="recLadder"></div>
   </div>
@@ -1457,7 +1457,7 @@ a.fomo:hover .fm { opacity: 0.18; transform: translateY(-50%) rotate(-6deg) scal
       <li><b>Take the data.</b><a id="recData" href="data/history.json">history.json</a> is the full record, free to use with credit to the Oldhawk Line.</li>
       <li><b>Method changes are dated.</b><span id="recVer">The method has a version number.</span> Every change is a commit to the method's code, with its date, and never rewrites a past close.</li>
     </ol>
-    <p class="reply-foot">Changes so far: on 28 and 30 Oct 2026 the rules for which coins count as runners were tightened (look-alike tokens, rigged markets and bundled launches are left out). On 21 Nov 2026 tokens whose supply never left the pool were left out too: the ten biggest holders outside the pool own 1% or less (or ten wallets hold 99% or more where Codex counts the pool in), so the market cap is a quoted price nobody paid. That took out a run of Clanker launches named after AI companies (ANTHROPIC, CLAUDE, OPENAI, PAPER) that sat at $10.2M on Base and Robinhood Chain from 1 Nov, and they were taken out of the ladder's record. On 10 Dec 2026 a CoinGecko listing stopped being enough on its own in a coin's first 10 days: it has to pass the same on-chain checks, after SWORDCAT on Robinhood Chain, 31 hours old with $152K of liquidity under a $21M market cap and 553 holders, led the Gainers at +333%. The closes before each change stand as published. <a id="recEngine" href="#" target="_blank" rel="noopener" hidden>The method's full history on GitHub</a></p>
+    <p class="reply-foot">Changes so far: on 28 and 30 Oct 2026 the rules for which coins count as runners were tightened (look-alike tokens, rigged markets and bundled launches are left out). On 21 Nov 2026 tokens whose supply never left the pool were left out too: the ten biggest holders outside the pool own 1% or less (or ten wallets hold 99% or more where Codex counts the pool in), so the market cap is a quoted price nobody paid. That took out a run of Clanker launches named after AI companies (ANTHROPIC, CLAUDE, OPENAI, PAPER) that sat at $10.2M on Base and Robinhood Chain from 1 Nov, and they were taken out of the ladder's record. On 10 Dec 2026 a CoinGecko listing stopped being enough on its own in a coin's first 10 days: it has to pass the same on-chain checks, after SWORDCAT on Robinhood Chain, 31 hours old with $152K of liquidity under a $21M market cap and 553 holders, led the Gainers at +333%. Also on 10 Dec 2026 the ladder gained a $5M floor under $10M, with the same checks: the Stars column counts from $5M from that day and from $10M before it, and the ladder's record kept every earlier floor as it was. The closes before each change stand as published. <a id="recEngine" href="#" target="_blank" rel="noopener" hidden>The method's full history on GitHub</a></p>
   </div>
 </section>
 
@@ -1471,7 +1471,7 @@ a.fomo:hover .fm { opacity: 0.18; transform: translateY(-50%) rotate(-6deg) scal
     </div>
     <div>
       <div class="label">The rest of the Line</div>
-      <p><a href="./">The memecoin cycle, live</a>: where the market is between the January 2024 bottom and the December 2024 top, every runner from $10M, and what to do at each hour.</p>
+      <p><a href="./">The memecoin cycle, live</a>: where the market is between the January 2024 bottom and the December 2024 top, every runner from $5M, and what to do at each hour.</p>
       <p><a href="kols.html">KOL Watch</a>: who is calling memecoins, and their record.</p>
       <div class="sign">Receipts, not vibes.</div>
     </div>
@@ -1780,7 +1780,7 @@ a.fomo:hover .fm { opacity: 0.18; transform: translateY(-50%) rotate(-6deg) scal
      filled in afterwards), data/alerts.json (the log of signals) and data/latest.json (the zones, the method's
      version). Each day's proof is that day's commits to data/history.json in the public repository. */
   let H = null, A = null, R = null, LAD = null, failed = false, showAll = false, showMoves = false, drawnW = 0;
-  const FLOORS = ["$10M", "$50M", "$100M", "$500M", "$1B", "$5B", "$10B"];
+  const FLOORS = ["$5M", "$10M", "$50M", "$100M", "$500M", "$1B", "$5B", "$10B"];
   const KEEP = 31;
   const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const day = (d, year) => { const [y, m, dd] = String(d).split("-"); return `${Number(dd)} ${MON[Number(m) - 1]}${year ? ` ${y}` : ""}`; };
@@ -1854,7 +1854,7 @@ a.fomo:hover .fm { opacity: 0.18; transform: translateY(-50%) rotate(-6deg) scal
   function renderTable(ds) {
     const last = ds[ds.length - 1], all = ds.slice().reverse(), rows = showAll ? all : all.slice(0, KEEP), nb = R && R.boards && R.boards.bottom && Array.isArray(R.boards.bottom.items) ? R.boards.bottom.items.length : 0;
     $("recTable").innerHTML = `<thead><tr><th>Close</th><th class="num">Line</th><th class="hide-s">Zone</th><th class="num">Memes</th><th class="chg">Since</th><th class="num hide-s">Stars</th><th class="num hide-s">Bottom signals</th>${REPO ? '<th class="num">Proof</th>' : ""}</tr></thead><tbody>${rows.map((d) => {
-      const m = move(d.mc, last.mc), stars = Array.isArray(d.n) && d.n[0] != null ? d.n[0] : null;
+      const m = move(d.mc, last.mc), stars = Array.isArray(d.n) ? (d.n[0] != null ? d.n[0] : d.n.length === 8 && d.n[1] != null ? d.n[1] : null) : null;
       return `<tr><td class="rec-d"><b>${day(d.d)}</b><small>${esc(String(d.d).slice(0, 4))}</small></td><td class="num rec-l">${esc(d.line)}</td><td class="w hide-s">${esc(d.zone || "")}</td><td class="num">${d.mc > 0 ? bn(d.mc) : "n/a"}</td>`
         + (d === last ? '<td class="chg">last close</td>' : `<td class="chg ${m > 0 ? "up" : m < 0 ? "down" : ""}">${m == null ? "n/a" : pct(m)}</td>`)
         + `<td class="num hide-s">${stars == null ? "n/a" : esc(stars)}</td><td class="num hide-s">${d.bottom == null ? "n/a" : `${esc(d.bottom)}${nb ? ` of ${nb}` : ""}`}</td>`

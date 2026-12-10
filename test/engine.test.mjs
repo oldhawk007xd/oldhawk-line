@@ -32,12 +32,12 @@ check("radar: one scan of every launchpad, then one call for StonkFun and pons o
   assert.ok(rc.every((v) => v.filters.circulatingMarketCap.gte === 1000000 && v.filters.tokenCreatedAt.gte > 0));
 });
 check("hyperliquid is a POST with the right body", () => { const c = calls.find((x) => x.route === "hl"); assert.equal(c.method, "POST"); assert.equal(JSON.parse(c.body).type, "metaAndAssetCtxs"); });
-check("Codex call: POST, key in Authorization, $10M floor, six chains, launchpads", () => {
+check("Codex call: POST, key in Authorization, $5M floor, six chains, launchpads", () => {
   const c = calls.find((x) => x.route === "codex");
   assert.equal(c.method, "POST"); assert.equal(c.headers.authorization, "test-key");
   const b = JSON.parse(c.body);
   assert.match(b.query, /filterTokens\(filters: \$filters, rankings: \[\{attribute: circulatingMarketCap, direction: DESC\}\], limit: 200, offset: \$offset\)/);
-  assert.equal(b.variables.filters.circulatingMarketCap.gte, 10000000);
+  assert.equal(b.variables.filters.circulatingMarketCap.gte, 5000000);
   assert.deepEqual(b.variables.filters.network.sort(), [1, 143, 1399811149, 4663, 56, 8453].sort());
   assert.ok(b.variables.filters.launchpadName.includes("Pump.fun") && b.variables.filters.launchpadName.includes("StonkFun") && b.variables.filters.launchpadName.includes("Four.meme"));
 });
@@ -45,7 +45,8 @@ check("no CoinGecko key header when no key", () => calls.filter((c) => c.route &
 check("coverage 100%", () => assert.equal(r.coverage, 1));
 check("clean MC = category minus PUMP, M, Binance-Peg", () => assert.ok(Math.abs(r.market.cleanMC - 25.585e9) < 1e6, r.market.cleanMC));
 check("clean dominance about 0.90%", () => assert.ok(Math.abs(r.inputs[0].x - 0.902) < 0.002, r.inputs[0].x));
-check("ladder $100M+ counts 16/6/3/1/1 after the on-chain merge", () => assert.deepEqual(L.counts.slice(2), [16, 6, 3, 1, 1]));
+check("ladder $100M+ counts 16/6/3/1/1 after the on-chain merge", () => assert.deepEqual(L.counts.slice(3), [16, 6, 3, 1, 1]));
+check("eight floors, the lowest $5M, none of the three lowest scored", () => { assert.deepEqual(L.tiers.map((t) => t.label), ["$5M", "$10M", "$50M", "$100M", "$500M", "$1B", "$5B", "$10B"]); assert.deepEqual(L.tiers.map((t) => t.scored), [false, false, false, true, true, true, true, true]); });
 check("WLP still 60", () => assert.equal(L.wlp, 60));
 check("every runner has a ticker; names, 24h moves and link keys come through", () => {
   assert.ok(L.runners.every((x) => x.s && x.s.length));
@@ -57,8 +58,9 @@ check("every runner has a ticker; names, 24h moves and link keys come through", 
   assert.deepEqual(L.runners.filter((x) => x.ad && x.g).map((x) => x.s).sort(), ["FARTCOIN", "USELESS", "币安人生"], "a listed coin found on-chain keeps its CoinGecko link and carries its address");
   assert.ok(L.runners.filter((x) => x.c === "listed").every((x) => x.g && !x.ad));
 });
-check("$10M+ = 56 listed + 3 linked + 8 on-chain only = 67", () => assert.equal(L.counts[0], 67, JSON.stringify(L.counts)));
-check("$50M+ = 39 listed + DEMOA + DEMOH = 41", () => assert.equal(L.counts[1], 41));
+check("$5M+ = $10M+ and the two listed tails at $9M and $7M = 69", () => assert.equal(L.counts[0], 69, JSON.stringify(L.counts)));
+check("$10M+ = 56 listed + 3 linked + 8 on-chain only = 67", () => assert.equal(L.counts[1], 67, JSON.stringify(L.counts)));
+check("$50M+ = 39 listed + DEMOA + DEMOH = 41", () => assert.equal(L.counts[2], 41));
 check("FARTCOIN counted once and tagged Solana, Pump.fun", () => { const f = L.runners.filter((x) => x.s === "FARTCOIN"); assert.equal(f.length, 1); assert.equal(f[0].c, "sol"); assert.equal(f[0].lp, "Pump.fun"); });
 check("币安人生 linked to BNB, Four.meme", () => { const f = L.runners.filter((x) => x.s === "币安人生"); assert.equal(f.length, 1); assert.equal(f[0].c, "bsc"); assert.equal(f[0].lp, "Four.meme"); });
 check("scam, unknown chain and quiet tokens kept out", () => ["DEMOX", "DEMOR", "DEMOQ"].forEach((s) => assert.ok(!L.runners.some((x) => x.s === s), s)));
@@ -69,6 +71,19 @@ check("look-alikes left out: shallow coins, a ticker launched three times, a cop
   for (const t of ["RIGHELD", "RIGONE", "RIGBOT"]) assert.ok(!L.runners.some((x) => x.s === t), `${t} should not be a runner`);
   for (const t of ["OILX", "DEEPX"]) assert.ok(!L.runners.some((x) => x.s === t), `${t} should not be a runner`);
   assert.ok(!L.runners.some((x) => x.s === "PNUT" && x.ad), "an on-chain PNUT copy should not be a runner");
+});
+check("on-chain coins between $5M and $10M pass the same checks", () => {
+  const DAYMS = 86400000;
+  const rr = JSON.parse(JSON.stringify(raw));
+  const tpl = rr.codex.data.results.find((x) => x.token.symbol === "DEMOA");
+  const onchain = (symbol, mc, holders, liq) => ({ ...JSON.parse(JSON.stringify(tpl)), circulatingMarketCap: String(mc), marketCap: String(mc), liquidity: String(liq), volume24: String(mc * 0.1), holders, token: { ...JSON.parse(JSON.stringify(tpl.token)), address: `${symbol}Five`, symbol, name: `Demo ${symbol}`, createdAt: Math.floor((NOW - 30 * DAYMS) / 1000) } });
+  rr.codex.data.results.push(onchain("DFIVE", 7e6, 2400, 300e3), onchain("DTHIN5", 6e6, 300, 200e3), onchain("DFOUR", 4.5e6, 3000, 200e3));
+  const L2 = compute(rr, { now: NOW, history: [] }).ladder;
+  const row = L2.runners.find((x) => x.s === "DFIVE");
+  assert.ok(row, "$7M with 2,400 holders: counted"); assert.equal(row.t, 0, "on the $5M floor");
+  assert.ok(!L2.runners.some((x) => x.s === "DTHIN5"), "$6M with 300 holders: too shallow");
+  assert.ok(!L2.runners.some((x) => x.s === "DFOUR"), "$4.5M: under the ladder");
+  assert.equal(L2.counts[0], L.counts[0] + 1); assert.equal(L2.counts[1], L.counts[1]);
 });
 check("a CoinGecko listing under 10 days old counts only if it passes the on-chain checks", () => {
   const DAYMS = 86400000, iso = (d) => new Date(NOW - d * DAYMS).toISOString();
@@ -135,7 +150,7 @@ check("clones: only a clear leader of a ticker survives", () => {
   assert.equal(cloneLeads({ s: "OIL", address: "x", h: 3000 }, even, 2000), false, "no leader, none kept");
 });
 check("new this week: DEMOB, DEMOC, DEMOE", () => { assert.equal(L.newWeekCount, 3); assert.deepEqual(L.newWeek.map((x) => x.s).sort(), ["DEMOB", "DEMOC", "DEMOE"]); });
-check("by chain includes Robinhood and Monad", () => { assert.equal(L.byChain.find((x) => x.id === "hood").count, 1); assert.equal(L.byChain.find((x) => x.id === "monad").count, 1); assert.equal(L.byChain.find((x) => x.id === "listed").count, 56); });
+check("by chain includes Robinhood and Monad", () => { assert.equal(L.byChain.find((x) => x.id === "hood").count, 1); assert.equal(L.byChain.find((x) => x.id === "monad").count, 1); assert.equal(L.byChain.find((x) => x.id === "listed").count, 58); });
 check("by launchpad lists Pump.fun first or tied", () => assert.ok(L.byLaunchpad.length >= 5));
 check("fresh above $100M stays 0 (DEMOH is $85M)", () => assert.equal(L.fresh, 0));
 check("pump.fun 7d avg $1.36M", () => assert.ok(Math.abs(r.inputs[5].x - 1.3636) < 0.001, r.inputs[5].x));
@@ -154,7 +169,7 @@ check("a rule's gauge agrees with the rule: same number, same line, same answer"
 });
 check("sources all ok, Codex included", () => r.sources.forEach((s) => assert.equal(s.ok, true, s.id)));
 check("no dashes in published strings", () => assert.ok(!/[–—]/.test(JSON.stringify(r))));
-check("daily row has 7 ladder counts", () => { const d = toDaily(r); assert.equal(d.n.length, 7); assert.equal(d.oc, "live"); assert.equal(d.nw, 3); });
+check("daily row has 8 ladder counts", () => { const d = toDaily(r); assert.equal(d.n.length, 8); assert.equal(d.oc, "live"); assert.equal(d.nw, 3); });
 check("latest.json stays compact", () => assert.ok(JSON.stringify(r).length < 40000, String(JSON.stringify(r).length)));
 
 check("edge and near rows carry market cap and chain", () => [...L.edge, ...L.near].forEach((x) => { assert.ok(x.m > 0, x.s); assert.ok(typeof x.c === "string", x.s); }));
@@ -324,7 +339,7 @@ const rawNo = await collect({ fetchImpl: fakeFetch(), ...fast });
 const rNo = compute(rawNo, { now: NOW });
 check("no key: no Codex call, status off", () => { assert.equal(rNo.ladder.onchain.status, "off"); const s = rNo.sources.find((x) => x.id === "codex"); assert.equal(s.off, true); });
 check("no key: Line unchanged", () => assert.equal(rNo.line, r.line));
-check("no key: $10M+ = 59 listed", () => assert.equal(rNo.ladder.counts[0], 59));
+check("no key: $10M+ = 59 listed, $5M+ = 61", () => { assert.equal(rNo.ladder.counts[1], 59); assert.equal(rNo.ladder.counts[0], 61); });
 
 /* 3. Codex answers with a GraphQL error: offline, Line unaffected */
 const rawErr = await collect({ fetchImpl: fakeFetch({ fail: ["codexGraphql"] }), codexKey: "k", ...fast });
